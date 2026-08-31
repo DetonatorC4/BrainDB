@@ -2,7 +2,6 @@ import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { ArrowLeftIcon, icons } from "lucide-react"
 import { toast } from "react-hot-toast"
-import axios from "axios"
 import api from "../lib/axios"
 
 
@@ -30,13 +29,12 @@ const CreatePage = () => {
       navigate("/")
     } catch (error) {
       console.log("Error creating note", error);
-      if (error.response.status === 429) {
-        toast.error("Slow down!"), {
+      if (error.response?.status === 429) {
+        toast.error("Slow down!", {
           duration: 4000,
           icon: "💀"
-        }
+        })
       } else {
-
         toast.error("Failed to insert record!")
       }
     } finally {

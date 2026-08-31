@@ -30,6 +30,9 @@ async function createNote(req, res) {
     res.status(201).json({ savedNote });
   } catch (error) {
     console.log("Error in createNote controller", error);
+    if (error.name === "ValidationError") {
+    return res.status(400).json({ message: error.message });
+  }
     res.status(500).json({ message: "Internal Server Error" });
   }
 }
