@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: braindb
+  namespace: argocd
+spec:
+  project: braindb
+  source:
+    repoURL: https://gitlab.com/aayush-projects/braindb.git
+    targetRevision: feature_k8s
+    path: k8s
+    directory:
+      recurse: true
+      exclude: 'backend/secret.yaml'
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: braindb
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
